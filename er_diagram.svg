@@ -1,0 +1,68 @@
+<svg viewBox="0 0 900 480" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#534AB7"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="480" fill="#ffffff"/>
+
+  <!-- Customers table -->
+  <g>
+    <rect x="40" y="40" width="220" height="150" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5" rx="6"/>
+    <rect x="40" y="40" width="220" height="34" fill="#534AB7" rx="6"/>
+    <rect x="40" y="58" width="220" height="16" fill="#534AB7"/>
+    <text x="150" y="63" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">Customers</text>
+    <text x="55" y="95" font-size="13" fill="#26215C" font-weight="bold">PK  customer_id  INT</text>
+    <text x="55" y="118" font-size="13" fill="#26215C">name          VARCHAR(100)</text>
+    <text x="55" y="141" font-size="13" fill="#26215C">email         VARCHAR(100)</text>
+    <text x="55" y="164" font-size="13" fill="#26215C">phone, city   VARCHAR</text>
+  </g>
+
+  <!-- Orders table -->
+  <g>
+    <rect x="340" y="40" width="220" height="150" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.5" rx="6"/>
+    <rect x="340" y="40" width="220" height="34" fill="#534AB7" rx="6"/>
+    <rect x="340" y="58" width="220" height="16" fill="#534AB7"/>
+    <text x="450" y="63" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">Orders</text>
+    <text x="355" y="95" font-size="13" fill="#26215C" font-weight="bold">PK  order_id     INT</text>
+    <text x="355" y="118" font-size="13" fill="#26215C" font-weight="bold">FK  customer_id  INT</text>
+    <text x="355" y="141" font-size="13" fill="#26215C">order_date    DATE</text>
+    <text x="355" y="164" font-size="13" fill="#26215C">total_amount  DECIMAL(10,2)</text>
+  </g>
+
+  <!-- Categories table -->
+  <g>
+    <rect x="40" y="290" width="220" height="120" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5" rx="6"/>
+    <rect x="40" y="290" width="220" height="34" fill="#0F6E56" rx="6"/>
+    <rect x="40" y="308" width="220" height="16" fill="#0F6E56"/>
+    <text x="150" y="313" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">Categories</text>
+    <text x="55" y="345" font-size="13" fill="#04342C" font-weight="bold">PK  category_id    INT</text>
+    <text x="55" y="368" font-size="13" fill="#04342C">category_name  VARCHAR(50)</text>
+  </g>
+
+  <!-- Products table -->
+  <g>
+    <rect x="340" y="290" width="220" height="150" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.5" rx="6"/>
+    <rect x="340" y="290" width="220" height="34" fill="#0F6E56" rx="6"/>
+    <rect x="340" y="308" width="220" height="16" fill="#0F6E56"/>
+    <text x="450" y="313" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="bold">Products</text>
+    <text x="355" y="345" font-size="13" fill="#04342C" font-weight="bold">PK  product_id    INT</text>
+    <text x="355" y="368" font-size="13" fill="#04342C" font-weight="bold">FK  category_id   INT</text>
+    <text x="355" y="391" font-size="13" fill="#04342C">product_name  VARCHAR(100)</text>
+    <text x="355" y="414" font-size="13" fill="#04342C">price, stock  DECIMAL / INT</text>
+  </g>
+
+  <!-- Relationship: Customers 1 -- N Orders -->
+  <line x1="260" y1="115" x2="340" y2="115" stroke="#534AB7" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="270" y="106" font-size="12" fill="#534AB7">1 : N</text>
+
+  <!-- Relationship: Categories 1 -- N Products -->
+  <line x1="260" y1="360" x2="340" y2="360" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="270" y="351" font-size="12" fill="#0F6E56">1 : N</text>
+
+  <!-- Legend -->
+  <text x="600" y="470" font-size="12" fill="#5F5E5A">PK = Primary Key   FK = Foreign Key   Arrow points from "many" side to "one" side</text>
+  <text x="600" y="50" font-size="12" fill="#5F5E5A">One customer can place many orders.</text>
+  <text x="600" y="66" font-size="12" fill="#5F5E5A">One category can contain many products.</text>
+</svg>
